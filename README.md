@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures/releases"><img src="https://img.shields.io/badge/version-3.0.6-blue.svg" alt="Version"></a>
+  <a href="https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures/releases"><img src="https://img.shields.io/badge/version-3.0.7-blue.svg" alt="Version"></a>
   <a href="https://github.com/PCL-Nex-Developer/PCL2-Nex"><img src="https://img.shields.io/badge/PCL%20Nex-plugin-8A2BE2.svg" alt="PCL Nex Plugin"></a>
 </p>
 
-<p align="center">当前版本：<b>3.0.6</b></p>
+<p align="center">当前版本：<b>3.0.7</b></p>
 
 ## 效果预览
 
@@ -58,7 +58,7 @@
 ### 搜索与下载
 
 - **下载搜索词继承**：在本地 Mod/资源管理页输入搜索词后点击「下载新资源」，下载页会自动填入并搜索。
-- **中文搜索增强**：读取内置的 Mod 翻译库，把「应用能源」这类中文查询转换为公共英文关键词（如 `applied energistics`），避免只锁定到 AE1 而搜不到 AE2。
+- **中文搜索增强**：读取内置的 Mod 翻译库，把「应用能源」这类中文查询转换为合适的英文关键词（如 `applied energistics`），并按原始中文查询重排结果关联度，避免只锁定到 AE1 而搜不到 AE2。
 - **拼音模糊搜索**：支持全拼、首字母和混合写法（如 `yyny`、`yingyongny`、`jixiedl`），只匹配连续子串，避免 `yyy` 这类跳字误匹配；内置 TinyPinyin。
 > [!NOTE]
 > 该功能处于测试中，可能更新频繁...
@@ -271,7 +271,7 @@ dist/nibutcrazy.wonderful-features.zip    同样内容
 | `MySkin.Load` | Overwrite | 只读皮肤、截取头像、哈希缓存、淡入过渡、启动阶段延迟 |
 | `MySkin.RefreshCache` | Inject HEAD | 离线档案刷新只重启离线加载器，不清空皮肤缓存 |
 | `PageLoginProfileSkin.Reload` | Inject HEAD | 刷新前隐藏昵称/账号类型；离线档案改菜单文字并隐藏保存皮肤、修改披风 |
-| `ModComp.CompProjectsGet` | Inject HEAD | 中文搜索关键词改写 |
+| `ModComp.CompProjectsGet` | Inject HEAD / TAIL | 中文搜索关键词改写与结果关联度重排 |
 | `PageInstanceCompResource.BtnManageDownload_Click` | Inject HEAD | 记录下载搜索词 |
 | `PageComp.PageCompControls_Inited` | Inject RETURN | 下载页填充搜索词 |
 | `PageInstanceCompResource.BtnSortClick` | Inject HEAD | 标记用户选择排序 |
