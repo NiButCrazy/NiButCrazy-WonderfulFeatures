@@ -208,7 +208,6 @@ internal static class InstanceNoteUi
                 {
                     original(item, e);
                     var existing = item.Buttons?.ToList();
-                    PluginBootstrap.WriteLog($"实例备注按钮回调：{instance.Name}，现有按钮={existing?.Count ?? -1}");
                     if (existing is null || existing.Count == 0) return;
                     if (existing.Any(button => Equals(button.Tag, NoteButtonTag))) return;
 

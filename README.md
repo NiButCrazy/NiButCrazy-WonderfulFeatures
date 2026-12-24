@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures/releases"><img src="https://img.shields.io/badge/version-3.0.8-blue.svg" alt="Version"></a>
+  <a href="https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures/releases"><img src="https://img.shields.io/badge/version-3.0.9-blue.svg" alt="Version"></a>
   <a href="https://github.com/PCL-Nex-Developer/PCL2-Nex"><img src="https://img.shields.io/badge/PCL%20Nex-plugin-8A2BE2.svg" alt="PCL Nex Plugin"></a>
 </p>
 
-<p align="center">当前版本：<b>3.0.8</b></p>
+<p align="center">当前版本：<b>3.0.9</b></p>
 
 ## 效果预览
 
@@ -57,8 +57,8 @@
 
 ### 实例备注
 
-- **设置备注**：在「实例概览 → 个性化」点击「修改备注」，为实例设置自定义备注名；留空即清除备注。
-- **显示规则**：有备注时，实例选择列表与实例概览页显示「备注名 真实实例名」（真实实例名以淡灰色显示），主页面启动按钮下方显示备注名；无备注时显示真实实例名。
+- **设置备注**：在「实例概览 → 个性化」或实例选择页悬浮按钮组末尾点击「修改备注」，为实例设置自定义备注名；留空即清除备注。
+- **显示规则**：有备注时，实例选择列表与实例概览页显示「备注名 真实实例名」（真实实例名以淡灰色显示），主页面启动按钮下方显示备注名；无备注时显示真实实例名。可在插件设置「显示实例原名」中关闭灰色原名显示。
 - **存储位置**：备注保存在实例目录的 `PCL/config.v1.json` 中（`VersionNote` 字段），随实例文件夹改名、移动和删除。
 
 ### 搜索与下载
@@ -294,7 +294,7 @@ dist/nibutcrazy.wonderful-features.zip    同样内容
 | `PageSetupLeft.PageGet` | Inject HEAD | 返回插件自己的「奇妙特性」页面 |
 | `PageInstanceScreenshot.PageSetupLaunch_Loaded` | Inject HEAD | 截图目录未变化时复用已有列表与图片 |
 | `PageInstanceOverall.Reload` | Inject TAIL | 实例概览页增加「修改备注」按钮并显示备注 |
-| `PageSelectRight.McVersionListItem` | Inject TAIL | 实例选择列表显示备注名 |
+| `PageSelectRight.McVersionListItem` | Inject TAIL | 实例选择列表显示备注名并包装按钮组构建 |
 | `PageLaunchLeft.RefreshButtonsUI` | Inject TAIL | 主页面启动按钮下方优先显示备注名 |
 | `PageLaunchLeft.LaunchingRefresh` | Inject TAIL | 启动页面实例名优先显示备注名 |
 

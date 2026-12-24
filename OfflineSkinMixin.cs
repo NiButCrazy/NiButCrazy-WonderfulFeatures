@@ -28,7 +28,6 @@ internal static class OfflineSkinMixin
             ModBase.RunInUi(() => GetProfileSkin()?.Clear());
 
             var address = ResolveSkinAddress(username, uuid);
-            PluginBootstrap.WriteLog($"离线皮肤：{username} ({uuid}) -> {address}");
             data.output = address;
 
             var profileSkin = GetProfileSkin();
