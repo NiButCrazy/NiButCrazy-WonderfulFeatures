@@ -19,7 +19,10 @@
     "PCL.Plugin.NiButCrazy.Mixins.LocalListCacheMixin",
     "PCL.Plugin.NiButCrazy.Mixins.SetupPluginSettingsMixin",
     "PCL.Plugin.NiButCrazy.Mixins.ScreenshotCacheMixin",
-    "PCL.Plugin.NiButCrazy.Mixins.ToolsSkinDownloadFixMixin"
+    "PCL.Plugin.NiButCrazy.Mixins.ToolsSkinDownloadFixMixin",
+    "PCL.Plugin.NiButCrazy.Mixins.InstanceNoteSelectMixin",
+    "PCL.Plugin.NiButCrazy.Mixins.InstanceNoteOverallMixin",
+    "PCL.Plugin.NiButCrazy.Mixins.InstanceNoteLaunchMixin"
   ],
   "priority": 1000,
   "injectors": {

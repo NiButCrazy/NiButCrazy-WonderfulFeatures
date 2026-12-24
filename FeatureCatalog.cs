@@ -43,6 +43,11 @@ internal static class FeatureCatalog
         ]),
         new("screenshot", "截图列表缓存", [
             "PCL.Plugin.NiButCrazy.Mixins.ScreenshotCacheMixin"
+        ]),
+        new("note", "实例备注", [
+            "PCL.Plugin.NiButCrazy.Mixins.InstanceNoteSelectMixin",
+            "PCL.Plugin.NiButCrazy.Mixins.InstanceNoteOverallMixin",
+            "PCL.Plugin.NiButCrazy.Mixins.InstanceNoteLaunchMixin"
         ])
     ];
 

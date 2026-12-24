@@ -7,6 +7,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
 $root = $PSScriptRoot
 $project = Join-Path $root 'NiButCrazy.WonderfulFeatures.csproj'
 $dist = Join-Path $root 'dist\nibutcrazy.wonderful-features'

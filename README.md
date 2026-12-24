@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures/releases"><img src="https://img.shields.io/badge/version-3.0.7-blue.svg" alt="Version"></a>
+  <a href="https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures/releases"><img src="https://img.shields.io/badge/version-3.0.8-blue.svg" alt="Version"></a>
   <a href="https://github.com/PCL-Nex-Developer/PCL2-Nex"><img src="https://img.shields.io/badge/PCL%20Nex-plugin-8A2BE2.svg" alt="PCL Nex Plugin"></a>
 </p>
 
-<p align="center">当前版本：<b>3.0.7</b></p>
+<p align="center">当前版本：<b>3.0.8</b></p>
 
 ## 效果预览
 
@@ -54,6 +54,12 @@
 
 - **本地重复 Mod 检测**：「重复」筛选不再只依赖联网匹配到的资源项目，还会按 jar 内解析出的 `modId` 分组，未收录或联网失败的本地 Mod（如两份不同版本的同一个 Mod）也能被发现。
 - **本地 Mod 图标**：读取 Forge / NeoForge 的 `mods.toml` / `neoforge.mods.toml` 中的 `logoFile`，后台提取并缓存；在线图标仍然优先。兼容 `[[mods]] #mandatory` 这类带行内注释的段头。
+
+### 实例备注
+
+- **设置备注**：在「实例概览 → 个性化」点击「修改备注」，为实例设置自定义备注名；留空即清除备注。
+- **显示规则**：有备注时，实例选择列表与实例概览页显示「备注名 真实实例名」（真实实例名以淡灰色显示），主页面启动按钮下方显示备注名；无备注时显示真实实例名。
+- **存储位置**：备注保存在实例目录的 `PCL/config.v1.json` 中（`VersionNote` 字段），随实例文件夹改名、移动和删除。
 
 ### 搜索与下载
 
@@ -287,6 +293,10 @@ dist/nibutcrazy.wonderful-features.zip    同样内容
 | `PageSetupLeft.PageSetupLeft_Loaded` | Inject HEAD | 在「插件管理」下方插入「奇妙特性」导航项 |
 | `PageSetupLeft.PageGet` | Inject HEAD | 返回插件自己的「奇妙特性」页面 |
 | `PageInstanceScreenshot.PageSetupLaunch_Loaded` | Inject HEAD | 截图目录未变化时复用已有列表与图片 |
+| `PageInstanceOverall.Reload` | Inject TAIL | 实例概览页增加「修改备注」按钮并显示备注 |
+| `PageSelectRight.McVersionListItem` | Inject TAIL | 实例选择列表显示备注名 |
+| `PageLaunchLeft.RefreshButtonsUI` | Inject TAIL | 主页面启动按钮下方优先显示备注名 |
+| `PageLaunchLeft.LaunchingRefresh` | Inject TAIL | 启动页面实例名优先显示备注名 |
 
 ### 兼容性
 
