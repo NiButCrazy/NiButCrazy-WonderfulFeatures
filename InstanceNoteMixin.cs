@@ -179,13 +179,67 @@ internal static class InstanceNoteUi
             if (item is not null) ApplyNoteRun(item, result);
             if (page is not null) ApplyNoteRun(page.itemVersion, result);
             ApplyNoteToLaunchPage(instance, result);
-            RefreshInstanceList();
+            RefreshInstances();
             HintService.Hint("实例备注已保存", HintType.Success);
         }
         catch (Exception ex)
         {
             PluginBootstrap.WriteLog("修改实例备注失败：" + ex);
             HintService.Hint("修改实例备注失败", HintType.Error);
+        }
+    }
+
+    /// <summary>
+    /// 在实例列表项的悬浮按钮组末尾追加「修改备注」铅笔按钮。
+    /// 只在 McVersionListContent 执行完毕后调用，此时 sender.Buttons 已被宿主赋值。
+    /// </summary>
+    public static void AddNoteButton(MyListItem sender, McInstance instance)
+    {
+        try
+        {
+            // 宿主在列表项首次悬浮时才通过 ContentHandler 构建按钮组；
+            // 这里包装原处理器，在其执行完后追加备注按钮。
+            var original = sender.ContentHandler;
+            if (original is null) return;
+
+            sender.ContentHandler = (item, e) =>
+            {
+                try
+                {
+                    original(item, e);
+                    var existing = item.Buttons?.ToList();
+                    PluginBootstrap.WriteLog($"实例备注按钮回调：{instance.Name}，现有按钮={existing?.Count ?? -1}");
+                    if (existing is null || existing.Count == 0) return;
+                    if (existing.Any(button => Equals(button.Tag, NoteButtonTag))) return;
+
+                    var btnNote = new MyIconButton
+                    {
+                        LogoScale = 1.1d,
+                        SvgIcon = "lucide/pencil",
+                        ToolTip = "修改备注",
+                        Tag = NoteButtonTag
+                    };
+                    ToolTipService.SetPlacement(btnNote, PlacementMode.Center);
+                    ToolTipService.SetVerticalOffset(btnNote, 30d);
+                    ToolTipService.SetHorizontalOffset(btnNote, 2d);
+                    btnNote.Click += (_, _) => Edit(instance, item);
+
+                    existing.Add(btnNote);
+                    // 宿主 Buttons 的 setter 会移除旧 StackPanel 并重新添加所有按钮，
+                    // 先清空旧容器，避免原按钮仍挂在旧父级上导致逻辑父子冲突。
+                    if (item.buttonStack is StackPanel oldPanel)
+                        oldPanel.Children.Clear();
+                    item.Buttons = existing;
+                }
+                catch (Exception ex)
+                {
+                    PluginBootstrap.WriteLog("添加实例备注按钮失败：" + ex);
+                }
+            };
+        }
+        catch (Exception ex)
+        {
+            PluginBootstrap.WriteLog("添加实例备注按钮失败：" + ex);
         }
     }
 
@@ -253,7 +307,54 @@ internal static class InstanceNoteUi
         }
     }
 
-    public static void RefreshInstances() => RefreshInstanceList();
+    public static void RefreshInstances()
+    {
+        try
+        {
+            // 实例选择页正在显示时，直接遍历已有列表项就地刷新标题；
+            // 这样不会重建列表、闪烁或丢失滚动位置。
+            var page = ModMain.frmSelectRight;
+            if (page is not null && page.IsLoaded)
+            {
+                RefreshListItemsInPlace(page);
+                return;
+            }
+
+            RefreshInstanceList();
+        }
+        catch (Exception ex)
+        {
+            PluginBootstrap.WriteLog("刷新实例备注显示失败：" + ex);
+        }
+    }
+
+    private static void RefreshListItemsInPlace(PageSelectRight page)
+    {
+        if (page.FindName("PanMain") is not Panel panMain) return;
+        foreach (var item in FindListItems(panMain))
+        {
+            if (item.Tag is not McInstance instance) continue;
+            ApplyNoteRun(item, InstanceNoteStore.Get(instance.PathInstance));
+        }
+    }
+
+    private static IEnumerable<MyListItem> FindListItems(DependencyObject root)
+    {
+        var count = VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is MyListItem item)
+            {
+                yield return item;
+            }
+            else
+            {
+                foreach (var nested in FindListItems(child))
+                    yield return nested;
+            }
+        }
+    }
 
     private static void RefreshInstanceList()
     {
@@ -280,6 +381,7 @@ internal static class InstanceNoteSelectMixin
     {
         if (result is null || mcInstance is null) return;
         InstanceNoteUi.ApplyNoteRun(result, InstanceNoteStore.Get(mcInstance.PathInstance));
+        InstanceNoteUi.AddNoteButton(result, mcInstance);
     }
 }
 
