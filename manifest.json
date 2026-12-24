@@ -9,9 +9,10 @@
   "readmeUrl": "README.md",
   "repository": "https://github.com/NiButCrazy/NiButCrazy-WonderfulFeatures",
   "logo": "assets/icon.png?v=fbc97a1e",
-  "group": "实用",
+  "group": "优化",
   "tags": [
     "性能优化",
+    "实用",
     "search",
     "performance",
     "skin",
