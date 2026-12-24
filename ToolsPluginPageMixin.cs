@@ -125,6 +125,7 @@ internal sealed class ToolsPluginSettingsPage : MyPageRight
     private TextBlock _skinPathText = null!;
     private string? _skinAddress;
     private MyButton? _updateAvailableButton;
+    private MyCheckBox? _showRealNameCheck;
     private bool _restartButtonShown;
     private bool _suppress;
 
@@ -170,7 +171,7 @@ internal sealed class ToolsPluginSettingsPage : MyPageRight
         {
             Width = new GridLength(1, GridUnitType.Star)
         });
-        for (var i = 0; i < 6; i++)
+        for (var i = 0; i < 7; i++)
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
         // 行 1：排序记忆
@@ -199,19 +200,42 @@ internal sealed class ToolsPluginSettingsPage : MyPageRight
             PluginSettings.Save();
         };
 
+        // 行 2：实例备注选项（位于排序记忆下方）
+        AddLabel(grid, 2, "实例备注");
+        _showRealNameCheck = new MyCheckBox
+        {
+            Text = "显示实例原名",
+            Checked = settings.ShowRealInstanceName,
+            Height = 22,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0, 0, 0, 10)
+        };
+        _showRealNameCheck.Change += (_, user) =>
+        {
+            if (!user || _suppress) return;
+            var current = PluginSettings.Current;
+            var enabled = _showRealNameCheck.Checked == true;
+            if (current.ShowRealInstanceName == enabled) return;
+            current.ShowRealInstanceName = enabled;
+            PluginSettings.Save();
+            InstanceNoteUi.RefreshInstances();
+        };
+        Place(grid, _showRealNameCheck, 2, 1);
+
         // 行 0：当前离线档案的头像预览与文件位置
         AddLabel(grid, 0, "头像预览");
         Place(grid, BuildSkinPreview(), 0, 1);
 
-        // 行 2：更新选项
-        AddLabel(grid, 2, "更新选项");
-        Place(grid, BuildUpdateOptionsRow(), 2, 1);
+        // 行 3：更新选项
+        AddLabel(grid, 3, "更新选项");
+        Place(grid, BuildUpdateOptionsRow(), 3, 1);
 
-        // 行 3-5：插件信息
+        // 行 4-6：插件信息
         var info = ReadPluginInfo();
-        AddInfo(grid, 3, "版本", info.Version);
-        AddInfo(grid, 4, "PCL Core 版本", info.CoreVersion);
-        AddInfo(grid, 5, "Mixin 数量", info.MixinCount);
+        AddInfo(grid, 4, "版本", info.Version);
+        AddInfo(grid, 5, "PCL Core 版本", info.CoreVersion);
+        AddInfo(grid, 6, "Mixin 数量", info.MixinCount);
 
         root.Children.Add(grid);
 
@@ -597,6 +621,9 @@ internal sealed class ToolsPluginSettingsPage : MyPageRight
             var index = NormalizeSortIndex(settings.CompSortMethod);
             if (_sortBox.SelectedIndex != index)
                 _sortBox.SelectedIndex = index;
+
+            if (_showRealNameCheck is not null)
+                _showRealNameCheck.Checked = settings.ShowRealInstanceName;
 
             RefreshSkinPreview();
             RefreshUpdateButton();

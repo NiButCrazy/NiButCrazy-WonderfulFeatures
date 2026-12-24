@@ -28,6 +28,11 @@ internal sealed class PluginSettings
     public int CompSortMethod { get; set; } = 1;
 
     /// <summary>
+    /// 有备注时是否在备注名后显示灰色的真实实例名。
+    /// </summary>
+    public bool ShowRealInstanceName { get; set; } = true;
+
+    /// <summary>
     /// 功能开关。键为 FeatureCatalog 中的功能 ID；缺失时视为启用。
     /// </summary>
     public Dictionary<string, bool> EnabledFeatures { get; set; } = new();

@@ -144,7 +144,8 @@ internal static class InstanceNoteUi
             System.Windows.Data.BindingOperations.ClearBinding(labTitle, TextBlock.TextProperty);
             labTitle.Text = string.Empty;
             inlines.Add(new Run(note.Replace("\r", "").Replace("\n", " ")));
-            if (!string.IsNullOrWhiteSpace(realName) && !string.Equals(realName, note, StringComparison.Ordinal))
+            if (PluginSettings.Current.ShowRealInstanceName &&
+                !string.IsNullOrWhiteSpace(realName) && !string.Equals(realName, note, StringComparison.Ordinal))
             {
                 inlines.Add(new Run($" {realName.Replace("\r", "").Replace("\n", " ")}")
                 {
@@ -251,6 +252,8 @@ internal static class InstanceNoteUi
             return null;
         }
     }
+
+    public static void RefreshInstances() => RefreshInstanceList();
 
     private static void RefreshInstanceList()
     {
